@@ -27,11 +27,14 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
-#include "stm32f4xx_hal.h"
+
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <stdint.h>
+#include "modbus_rtu.h"
+#include "mt8v10.h"
+#include "encoder.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -57,6 +60,18 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define a_Pin GPIO_PIN_0
+#define a_GPIO_Port GPIOA
+#define USART3_CRL_Pin GPIO_PIN_12
+#define USART3_CRL_GPIO_Port GPIOB
+#define USART6_CRL_Pin GPIO_PIN_15
+#define USART6_CRL_GPIO_Port GPIOD
+#define UART4_CRL_Pin GPIO_PIN_0
+#define UART4_CRL_GPIO_Port GPIOD
+#define UART5_CRL_Pin GPIO_PIN_1
+#define UART5_CRL_GPIO_Port GPIOD
+#define USART1_CRL_Pin GPIO_PIN_5
+#define USART1_CRL_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
