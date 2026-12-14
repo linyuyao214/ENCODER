@@ -204,7 +204,14 @@ void SysTick_Handler(void)
 void OTG_FS_IRQHandler(void)
 {
   /* USER CODE BEGIN OTG_FS_IRQn 0 */
-
+  { /* 诊断：在 HAL 清标志前捕获所有 GINTSTS 位 + IRQ 活性计数 + EP0 中断位 */
+    extern volatile uint32_t g_usb_evt_raw;
+    extern volatile uint32_t g_irq_cnt;
+    extern volatile uint32_t g_epint_acc;
+    g_usb_evt_raw |= USB_OTG_FS->GINTSTS;
+    g_irq_cnt++;
+    g_epint_acc |= ((*(__IO uint32_t *)((uint32_t)USB_OTG_FS + 0x818U)) & 0x10001U); /* DAINT: EP0 IN/OUT */
+  }
   /* USER CODE END OTG_FS_IRQn 0 */
   HAL_PCD_IRQHandler(&hpcd_USB_OTG_FS);
   /* USER CODE BEGIN OTG_FS_IRQn 1 */

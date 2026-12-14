@@ -1,26 +1,5 @@
-# ---- 构建产物 ----
-build/
-cmake-build-*/
-Debug/
-Release/
-
-# ---- CLion / IDE ----
-.idea/
-
-# ---- CubeMX 生成备份 ----
-backup/
-*.bak
-
-# ---- 编译中间件 ----
-*.o
-*.d
-*.elf
-*.hex
+build_gcc/
+diag_dump/
+enc_system/dist/
+enc_system/build/
 *.bin
-*.map
-*.su
-
-# ---- 系统垃圾 ----
-Thumbs.db
-desktop.ini
-.DS_Store

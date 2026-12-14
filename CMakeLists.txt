@@ -35,8 +35,10 @@ enable_language(C ASM)
 add_executable(${CMAKE_PROJECT_NAME}
         Core/Inc/encoder.h
         Core/Src/encoder.c
+        Core/Inc/diag.h
+        Core/Src/diag.c
         Core/Inc/modbus_rtu.h
-        Core/Inc/Mt8v10.h
+        Core/Inc/mt8v10.h
         Core/Src/mt8v10.c
         Core/Src/modbus_rtu.c
 )
